@@ -59,6 +59,7 @@ async function start_facebook_login() {
                 }
 
                 api.listenMqtt(async (mqttErr, event) => {
+      console.log("MQTT_RAW:", mqttErr ? mqttErr.message : "ok", event && event.type, event && event.senderID, event && event.body);
                     if (mqttErr) {
                         console.error("MQTT error, restarting:", mqttErr);
                         process.exit(2);

@@ -1,7 +1,7 @@
 {
   "name": "Røse",
   "bot_nickname": "روز",
-  "prefix": "",
+  "prefix": "-",
   "developer": {
     "name": "سايو كن",
     "profile": "https://www.facebook.com/profile.php?id=61582197102454",
@@ -36,5 +36,8 @@
     "AIzaSyDqwUnY53w-IVMy8l_s1W9QEY-r77vgGts"
   ],
   "mongoURI": "",
-  "ai_endpoint": "https://generativelanguage.googleapis.com"
+  "ai_endpoint": "https://generativelanguage.googleapis.com",
+  "prefixes": [
+    "-"
+  ]
 }
