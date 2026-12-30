@@ -4,7 +4,7 @@ function startProject() {
     const child = spawn("node", ["Zero.js"], {
         cwd: __dirname,
         stdio: "inherit",
-        shell: true
+        shell: false
     });
 
     child.on("error", (err) => {
