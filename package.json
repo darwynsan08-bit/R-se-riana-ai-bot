@@ -2,9 +2,11 @@
   "name": "zero",
   "version": "1.0.0",
   "description": "Facebook Messenger Bot Unofficial",
+  "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
     "type": "git",
@@ -17,12 +19,20 @@
   },
   "homepage": "https://github.com/FireFlyDeveloper/Zero#readme",
   "dependencies": {
+    "@google/generative-ai": "^0.24.1",
     "@xaviabot/fca-unofficial": "github:XaviaTeam/fca-unofficial",
-    "axios": "^1.6.7",
+    "axios": "^1.13.2",
     "chalk": "^2.4.2",
     "cron": "^3.1.6",
+    "express": "^5.2.1",
     "figlet": "^1.7.0",
     "lodash": "^4.17.21",
-    "node-cron": "^3.0.3"
+    "moment-timezone": "^0.6.0",
+    "mongoose": "^9.1.1",
+    "natural": "^8.1.0",
+    "node-cron": "^3.0.3",
+    "pidusage": "^4.0.1",
+    "systeminformation": "^5.28.9",
+    "ws3-fca": "^3.5.2"
   }
 }
