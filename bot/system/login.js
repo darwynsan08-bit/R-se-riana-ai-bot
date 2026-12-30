@@ -1,4 +1,5 @@
 const fs = require("fs").promises;
+const path = require("path");
 const login = require("ws3-fca");
 const { system_handler, onLoadCommands } = require("./process");
 const loadModule = require("./load");
@@ -8,7 +9,8 @@ require("./design/terminal");
 
 async function start_facebook_login() {
     try {
-        const appStateData = await fs.readFile("appstate.json", "utf8");
+        const appStatePath = path.join(__dirname, "..", "appstate.json");
+        const appStateData = await fs.readFile(appStatePath, "utf8");
         const appState = JSON.parse(appStateData);
         const loading = global.design && typeof global.design.login === "function"
             ? await global.design.login()
