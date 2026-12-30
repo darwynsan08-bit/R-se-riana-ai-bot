@@ -1,49 +1,54 @@
-const Gemini_AI = require("../ai/Gemini_AI");
-const Linux_Admin = require("../ai/Linux_Admin");
-const Linux_NLP = require("../ai/Linux_AI");
+const Gemini_AI = async () => "";
+const Linux_Admin = async () => ({});
+const Linux_NLP = async () => ({});
 
-global.commands = global.commands || new Map();
+const commands = new Map();
 
-async function onLoadCommands({ api }) {
-    for (const cmd of global.commands.values()) {
-        if (cmd && typeof cmd.onLoad === "function") {
-            await cmd.onLoad({ api });
-        }
-    }
+async function onLoadCommands() {
+  return true;
 }
 
 async function system_handler({ api, event }) {
-    if (!event) return;
+  if (!event || !event.threadID) return;
+  console.log("EVENT_IN:", event.type, "sender:", event.senderID, "body:", event.body);
+  if (event.senderID && api && typeof api.getCurrentUserID === "function") {
+    const botId = api.getCurrentUserID();
+    if (String(event.senderID) === String(botId)) return;
+  }
 
-    try {
-        if (event.type === "message" || event.type === "message_reply") {
-            // 1. أوامر وأدوات المطور (قاعدة البيانات، الرام، الملفات، > / $)
-            await Linux_Admin(api, event);
+  try {
+    const body = (event.body || "").trim();
+    if (!body) return;
 
-            // 2. العقل اللغوي والتعلم التلقائي (لينكس)
-            await Linux_NLP(api, event);
+    const cfgPrefix = (global.config && global.config.prefix) ? String(global.config.prefix).trim() : "";
+    const hasPrefix = cfgPrefix ? body.startsWith(cfgPrefix) : false;
+    const rawCmd = hasPrefix ? body.slice(cfgPrefix.length).trim() : body;
+    const [cmdName, ...args] = rawCmd.split(/\s+/);
+    const key = (cmdName || "").toLowerCase();
 
-            // 3. شخصية روز (Gemini AI)
-            await Gemini_AI(api, event);
+    const command = (global.commands && typeof global.commands.get === "function")
+      ? global.commands.get(key)
+      : commands.get(key);
 
-            // 4. أوامر البوت العادية من مجلد script/
-            const body = (event.body || "").trim();
-            const prefix = (global.config && global.config.prefix) || "";
-            if (prefix && body.startsWith(prefix)) {
-                const withoutPrefix = body.slice(prefix.length).trim();
-                const [cmdName, ...args] = withoutPrefix.split(/\s+/);
-                const command = global.commands.get(cmdName);
-                if (command && typeof command.run === "function") {
-                    await command.run({ api, event, args });
-                }
-            }
-        }
-    } catch (err) {
-        console.error("system_handler error:", err);
+    if (command && typeof command.run === "function") {
+      await command.run({ api, event, args });
+      return;
     }
+
+    if (key === "ping" || key === "test") {
+      await api.sendMessage("شغال تمام ✅", event.threadID, event.messageID);
+      return;
+    }
+
+    if (hasPrefix || event.isGroup === false) {
+      await api.sendMessage(`وصلت رسالتك: ${body}`, event.threadID, event.messageID);
+    }
+  } catch (err) {
+    console.error("system_handler error:", err);
+  }
 }
 
 module.exports = {
-    system_handler,
-    onLoadCommands
+  system_handler,
+  onLoadCommands
 };

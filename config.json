@@ -1,40 +1,40 @@
 {
-    "name": "Røse",
-    "bot_nickname": "روز",
-    "prefix": "",
-    "developer": {
-        "name": "سايو كن",
-        "profile": "https://www.facebook.com/profile.php?id=61582197102454",
-        "id": "61582197102454"
-    },
-    "Diamond_Price": 300,
-    "Money_price": 280,
-    "Gemini": true,
-    "Interact_With_Messages": false,
-    "Linux": true,
-    "Chat_Gpt": false,
-    "Developer_Mode": false,
-    "Prevent_Bullying": false,
-    "cooldowns": {
-        "job": 20,
-        "dig": 10
-    },
-    "editor": [
-        "100083602650172",
-        "100087755007858",
-        "61578054671126"
-    ],
-    "AdminsID": [
-        "61582197102454"
-    ],
-    "MAX_ACCOUNTS": 1,
-    "GEMINI_AI_KEYS": [
-        "AIzaSyDhT_JZ9EmuSwJGc4BUlceeMI9XvevFAgE",
-        "AIzaSyDvVliVyJC8C8XDGjDstIwO_yHaTgpAWZY",
-        "AIzaSyAWeq9vf1Z6SHurFCnp9_Qfl7rAMp4tVV8",
-        "AIzaSyCWj4K7DleyaLIHhPnHlI9Fhc5irCRqUQQ",
-        "AIzaSyDqwUnY53w-IVMy8l_s1W9QEY-r77vgGts"
-    ],
-    "mongoURI": "mongodb+srv://ahmedaltwm555_db_user:RdRWPosG39TNcqgB@cluster0.hh65u4g.mongodb.net/?appName=Cluster0",
-    "ai_endpoint": "https://generativelanguage.googleapis.com"
+  "name": "Røse",
+  "bot_nickname": "روز",
+  "prefix": "",
+  "developer": {
+    "name": "سايو كن",
+    "profile": "https://www.facebook.com/profile.php?id=61582197102454",
+    "id": "61582197102454"
+  },
+  "Diamond_Price": 300,
+  "Money_price": 280,
+  "Gemini": true,
+  "Interact_With_Messages": false,
+  "Linux": true,
+  "Chat_Gpt": false,
+  "Developer_Mode": false,
+  "Prevent_Bullying": false,
+  "cooldowns": {
+    "job": 20,
+    "dig": 10
+  },
+  "editor": [
+    "100083602650172",
+    "100087755007858",
+    "61578054671126"
+  ],
+  "AdminsID": [
+    "61582197102454"
+  ],
+  "MAX_ACCOUNTS": 1,
+  "GEMINI_AI_KEYS": [
+    "AIzaSyDhT_JZ9EmuSwJGc4BUlceeMI9XvevFAgE",
+    "AIzaSyDvVliVyJC8C8XDGjDstIwO_yHaTgpAWZY",
+    "AIzaSyAWeq9vf1Z6SHurFCnp9_Qfl7rAMp4tVV8",
+    "AIzaSyCWj4K7DleyaLIHhPnHlI9Fhc5irCRqUQQ",
+    "AIzaSyDqwUnY53w-IVMy8l_s1W9QEY-r77vgGts"
+  ],
+  "mongoURI": "",
+  "ai_endpoint": "https://generativelanguage.googleapis.com"
 }

@@ -2,3 +2,10 @@ node_modules/
 .env
 appstate.json
 *.log
+
+# Local session & backup files
+appstate.json
+bot/appstate.json
+.backup_run/
+*.bak
+*.bak_*

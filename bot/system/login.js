@@ -1,11 +1,30 @@
 const fs = require("fs").promises;
 const path = require("path");
-const login = require("ws3-fca");
+const rawLogin = (() => {
+  for (const pkg of ["ws3-fca", "@xaviabot/fca-unofficial"]) {
+    try {
+      const m = require(pkg);
+      if (typeof m === "function") return m;
+      if (m && typeof m.login === "function") return m.login;
+      if (m && typeof m.default === "function") return m.default;
+    } catch (_) {}
+  }
+  return null;
+})();
+const login = (...args) => {
+  if (typeof rawLogin !== "function") {
+    const cb = args[args.length - 1];
+    const err = new Error("No callable FCA login export found");
+    if (typeof cb === "function") return cb(err);
+    return Promise.reject(err);
+  }
+  return rawLogin(...args);
+};
 const { system_handler, onLoadCommands } = require("./process");
 const loadModule = require("./load");
 const loadCommands = loadModule.loadCommands || (async () => {});
 const loadFriends = loadModule.loadFriends || (async () => {});
-require("./design/terminal");
+require("../../design/terminal");
 
 async function start_facebook_login() {
     try {

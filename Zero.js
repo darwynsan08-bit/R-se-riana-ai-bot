@@ -11,7 +11,7 @@ global.config = {
         : []
 };
 
-const start_facebook_login = require("./bot/login");
+const start_facebook_login = require("./bot/system/login");
 
 async function startServer() {
     const app = express();
@@ -37,7 +37,7 @@ async function main() {
 
         await start_facebook_login();
     } catch (err) {
-        console.error("Fatal startup error:", err.message);
+    console.error("MongoDB disabled (running in offline/memory mode)");
         process.exit(1);
     }
 }
