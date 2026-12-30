@@ -1,48 +1,60 @@
 const fs = require("fs").promises;
-const login = require("@xaviabot/fca-unofficial");
+const login = require("ws3-fca");
 const { system_handler, onLoadCommands } = require("./process");
-const auto = require("../auto/auto");
-const { loadCommands, loadFriends } = require("./load");
-require('../../design/terminal');
+const loadModule = require("./load");
+const loadCommands = loadModule.loadCommands || (async () => {});
+const loadFriends = loadModule.loadFriends || (async () => {});
+require("./design/terminal");
 
 async function start_facebook_login() {
     try {
         const appStateData = await fs.readFile("appstate.json", "utf8");
         const appState = JSON.parse(appStateData);
-        const loading = await global.design.login();
+        const loading = global.design && typeof global.design.login === "function"
+            ? await global.design.login()
+            : null;
 
         login({ appState }, async (err, api) => {
-            clearInterval(loading);
+            if (loading) clearInterval(loading);
+
             if (err) {
-                console.error(err);
+                console.error("Facebook login failed:", err);
                 return;
             }
 
-            await loadCommands();
-            await onLoadCommands({ api });
-            await auto({ api });
-            await loadFriends({ api });
+            try {
+                await loadCommands({ api });
+                if (typeof onLoadCommands === "function") {
+                    await onLoadCommands({ api });
+                }
+                await loadFriends({ api });
 
-            await api.setOptions({
-                listenEvents: true,
-                online: false,
-                autoMarkDelivery: false
-            });
-
-            await api.listenMqtt(async (err, event) => {
-                if (err) {
-                    process.exit(2);
+                if (typeof api.setOptions === "function") {
+                    api.setOptions({
+                        listenEvents: true,
+                        online: false,
+                        autoMarkDelivery: false
+                    });
                 }
 
-                try {
-                    await system_handler({ api, event });
-                } catch (error) {
-                    console.error(error);
-                }
-            });
+                api.listenMqtt(async (mqttErr, event) => {
+                    if (mqttErr) {
+                        console.error("MQTT error, restarting:", mqttErr);
+                        process.exit(2);
+                    }
+
+                    try {
+                        await system_handler({ api, event });
+                    } catch (error) {
+                        console.error("System handler error:", error);
+                    }
+                });
+            } catch (initError) {
+                console.error("Initialization error:", initError);
+            }
         });
     } catch (error) {
-        console.error(error);
+        console.error("Failed to read or parse appstate.json:", error);
     }
 }
 
